@@ -1,0 +1,432 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول | صيدليات العزبي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    background: #fff;
+    color: #142238;
+}
+
+.container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+}
+
+/* الجانب التعريفي */
+
+.info-section {
+    background: linear-gradient(145deg, #f0f5ff, #dce9ff);
+    padding: 35px 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    color: #064b91;
+}
+
+.logo span {
+    display: block;
+    font-size: 12px;
+    color: #647b9b;
+    font-weight: 400;
+}
+
+.info-content {
+    max-width: 500px;
+    margin: 45px 0;
+}
+
+.tag {
+    display: inline-block;
+    background: white;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    color: #175ac5;
+    margin-bottom: 20px;
+}
+
+.info-content h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.35;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.info-content h1 span {
+    color: #1764db;
+}
+
+.info-content p {
+    color: #60738f;
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.feature {
+    background: #fff;
+    padding: 18px;
+    border-radius: 15px;
+    min-height: 90px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.feature .icon {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.feature h3 {
+    font-size: 14px;
+    color: #064b91;
+}
+
+.feature p {
+    font-size: 12px;
+    margin: 0;
+    color: #8292a8;
+}
+
+.footer {
+    font-size: 11px;
+    color: #8292a8;
+}
+
+/* جانب تسجيل الدخول */
+
+.login-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 25px;
+    background: #fff;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 390px;
+}
+
+.login-box h2 {
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 5px;
+    text-align: center;
+    color: #102b50;
+}
+
+.login-sub {
+    text-align: center;
+    color: #84909e;
+    font-size: 14px;
+    margin-bottom: 38px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.field input {
+    width: 100%;
+    height: 48px;
+    border: 1px solid #d5dfef;
+    background: #f8faff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .3s;
+}
+
+.field input:focus {
+    border-color: #2864df;
+    background: white;
+    box-shadow: 0 0 0 3px #2864df18;
+}
+
+.field.err input {
+    border-color: #dc3545;
+}
+
+.error {
+    display: none;
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.field.err .error {
+    display: block;
+}
+
+.login-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: #2864df;
+    color: white;
+    font: 700 16px 'Cairo';
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-btn:hover {
+    background: #174db9;
+    transform: translateY(-2px);
+}
+
+.bottom-text {
+    text-align: center;
+    font-size: 12px;
+    color: #89939f;
+    margin-top: 18px;
+}
+
+.bottom-text span {
+    color: #175ac5;
+    font-weight: 700;
+}
+
+/* الموبايل */
+
+@media (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .info-section {
+        padding: 25px;
+    }
+
+    .info-content {
+        margin: 35px 0;
+    }
+
+    .info-content h1 {
+        font-size: 30px;
+    }
+
+    .login-section {
+        padding: 55px 25px;
+    }
+
+    .footer {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <section class="info-section">
+
+        <div class="logo">
+            صيدليات العزبي
+            <span>El Ezaby Pharmacies</span>
+        </div>
+
+        <div class="info-content">
+
+            <div class="tag">
+                صحتك تهمنا
+            </div>
+
+            <h1>
+                صحتك أولويتنا
+                <span>ودائماً معاك</span>
+                في كل خطوة
+            </h1>
+
+            <p>
+                مرحباً بك في صيدليات العزبي،
+                وجهتك للحصول على أفضل الخدمات
+                والمنتجات الصحية بكل سهولة وأمان.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <div class="icon">💊</div>
+                    <h3>منتجات متنوعة</h3>
+                    <p>كل احتياجاتك الصحية</p>
+                </div>
+
+                <div class="feature">
+                    <div class="icon">🏥</div>
+                    <h3>خدمة متميزة</h3>
+                    <p>نهتم بصحتك دائماً</p>
+                </div>
+
+                <div class="feature">
+                    <div class="icon">🛒</div>
+                    <h3>سهولة الاستخدام</h3>
+                    <p>تجربة تسوق بسيطة</p>
+                </div>
+
+                <div class="feature">
+                    <div class="icon">❤️</div>
+                    <h3>رعاية صحية</h3>
+                    <p>صحتك مسؤوليتنا</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            صيدليات العزبي - نهتم بصحتك
+        </div>
+
+    </section>
+
+    <section class="login-section">
+
+        <div class="login-box">
+
+            <h2>مرحباً بك</h2>
+
+            <p class="login-sub">
+                سجل بياناتك للدخول إلى صيدليات العزبي
+            </p>
+
+            <form id="loginForm" novalidate>
+
+                <div class="field" id="g-name">
+
+                    <label for="name">الاسم بالكامل</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="أدخل اسمك بالكامل"
+                        autocomplete="name"
+                    >
+
+                    <div class="error">
+                        من فضلك أدخل الاسم (3 حروف على الأقل).
+                    </div>
+
+                </div>
+
+                <div class="field" id="g-email">
+
+                    <label for="email">البريد الإلكتروني</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="name@example.com"
+                        dir="ltr"
+                        style="text-align:right"
+                        autocomplete="email"
+                    >
+
+                    <div class="error">
+                        من فضلك أدخل بريد إلكتروني صحيح.
+                    </div>
+
+                </div>
+
+                <button type="submit" class="login-btn">
+                    تسجيل الدخول ←
+                </button>
+
+            </form>
+
+            <div class="bottom-text">
+                أهلاً بك في <span>صيدليات العزبي</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+(function() {
+
+    var PROJECT_URL = 'index.html';
+
+    var form = document.getElementById('loginForm');
+
+    function mark(group, bad) {
+        document.getElementById(group)
+            .classList.toggle('err', bad);
+
+        return !bad;
+    }
+
+    form.addEventListener('submit', function(e) {
+
+        e.preventDefault();
+
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+
+        var ok = true;
+
+        ok = mark('g-name', name.length < 3) && ok;
+
+        ok = mark(
+            'g-email',
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+        ) && ok;
+
+        if (ok) {
+            window.location.href = PROJECT_URL;
+        }
+
+    });
+
+})();
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأقسام - صيدليات العزبي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a6b;--blue:#1e5bd8;--green:#5aa832;--soft:#eaf2ff;--card:#fff;--line:#d9e2f3;--text:#12213f;--bg:#f6f9ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1526;--text:#e8eefc;--soft:#16233f;--card:#142039;--line:#2a3a5e}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1280px;margin:auto;padding:0 20px}
+.top{background:var(--navy);color:#fff;font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:42px}
+.top span{margin-inline-end:18px}.top b{font-size:17px}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:28px;height:78px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--blue)}
+.logo b{display:block;font-size:26px;font-weight:900;line-height:1.1}.logo small{font-size:14px}
+nav{display:flex;gap:26px;font-weight:600}
+nav a{padding:8px 2px;border-bottom:3px solid transparent}
+nav a:hover,nav a.on{color:var(--blue);border-color:var(--blue)}
+.search{margin-inline-start:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;padding:8px 16px;width:300px}
+.search input{border:0;background:none;outline:0;font:inherit;width:100%;color:inherit}
+.cart{position:relative;font-size:26px}
+.cart i{position:absolute;top:-8px;inset-inline-end:-10px;background:var(--blue);color:#fff;font:700 12px Cairo;border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
+.banner{margin:14px auto;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.6fr 1fr;background:linear-gradient(100deg,#cfe0fb,#eaf3ff);min-height:180px}
+.banner .t{padding:26px 50px;display:flex;flex-direction:column;justify-content:center;gap:14px;align-items:flex-start}
+.banner h1{margin:0;font-size:42px;font-weight:900;color:var(--navy)}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--navy);color:#fff;font:700 18px Cairo;padding:9px 30px;border-radius:30px;border:0;cursor:pointer}
+.banner .b{background:linear-gradient(120deg,#1e5bd8,var(--navy));color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;font-size:34px;font-weight:900;line-height:1.2;clip-path:polygon(0 0,100% 0,100% 100%,18% 100%)}
+.crumb{font-size:14px;margin:6px 4px 10px;display:flex;gap:10px}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:22px;align-items:start;padding-bottom:30px}
+.filters{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.filters h2{margin:0;background:var(--navy);color:#fff;font-size:21px;padding:14px 18px}
+.filters .in{padding:14px 18px}
+.filters h3{margin:6px 0 8px;font-size:17px}
+.filters label{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
+.filters input{width:20px;height:20px;accent-color:var(--blue)}
+.filters hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.filters .btn{width:100%;justify-content:center;background:var(--blue);font-size:16px;margin-top:10px}
+.bar{background:var(--soft);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bar .cnt{font-weight:600;margin-inline-end:auto}
+.bar select{font:600 15px Cairo;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}
+.vb{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;cursor:pointer;color:var(--text)}
+.vb.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid.list{grid-template-columns:1fr}
+.p{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.list .p{flex-direction:row;align-items:center;text-align:start;gap:20px}
+.list .p .img{width:150px;flex:none}.list .p h4{flex:1}.list .p .add{width:200px}
+.heart{position:absolute;top:10px;inset-inline-start:10px;border:0;background:none;font-size:22px;cursor:pointer;color:#8aa0cc}
+.heart.on{color:#e0334c}
+.img{height:150px;display:grid;place-items:center}
+.pack{width:150px;height:95px;border-radius:8px;display:grid;place-items:center;color:#fff;font:900 22px Cairo;transform:rotate(-5deg);box-shadow:0 8px 16px #0b2a6b33}
+.pk1{background:linear-gradient(135deg,#1e5bd8,#0b2a6b)}
+.pk2{background:linear-gradient(135deg,#ffa43a,#e8590c);font-size:20px}
+.pk3{background:linear-gradient(135deg,#fff,#dfe8f7);color:#d6561b;border:2px solid #ddd}
+.bottle{font-size:96px;line-height:1}
+.p h4{margin:0;font-size:17px;font-weight:700}
+.price{color:var(--blue);font-weight:900;font-size:21px}
+.add{background:var(--navy);color:#fff;border:0;border-radius:30px;font:700 15px Cairo;padding:10px;cursor:pointer}
+.add.done{background:var(--green)}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:#778}
+.pager{display:flex;justify-content:center;gap:10px;margin:22px 0}
+.pager button{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:700 18px Cairo;cursor:pointer;color:var(--navy)}
+.pager button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.help{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;display:flex;align-items:center;background:var(--card);border-radius:30px;box-shadow:0 4px 18px #0b2a6b40;z-index:4;font-weight:700;padding-inline-start:18px}
+.help span{background:var(--blue);color:#fff;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;margin-inline-start:14px}
+.wave{background:var(--navy);color:#fff;border-radius:60% 60% 0 0/100% 100% 0 0;padding:22px 40px 18px;display:flex;align-items:center;gap:14px}
+.wave b{display:block}.wave em{font-style:normal;font-size:34px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffc533;outline-offset:2px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){
+.top span:nth-child(2),nav{display:none}.wrap{padding:0 12px}header .wrap{gap:12px;height:66px}.search{width:auto;flex:1}.logo b{font-size:20px}
+.banner{grid-template-columns:1fr}.banner .b{display:none}.banner .t{padding:22px}.banner h1{font-size:28px}
+.layout{grid-template-columns:1fr}.help b{display:none}.help{padding:0}.help span{margin:0}.bar{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+<div><span>📞 <b>16090</b></span><span>📍 جميع أنحاء مصر</span></div>
+<div><span>👤 تسجيل الدخول</span><span>إنشاء حساب</span></div>
+</div></div>
+
+<header><div class="wrap">
+<a class="logo" href="index.html"><svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><path d="M8 18h10V8h12v10h10v12H30v10H18V30H8z" fill="#1e5bd8"/><path d="M26 34c2-14 14-20 24-20-1 12-8 22-24 20z" fill="#5aa832"/></svg><span><b>صيدليات العزبي</b><small>صحتك .. تهمنا</small></span></a>
+<nav><a href="index.html">الرئيسية</a><a class="on" href="categories.html">الأقسام</a><a href="offers.html">العروض</a><a href="about.html">من نحن</a><a href="contact.html">تواصل معنا</a></nav>
+<label class="search">🔍<input type="search" placeholder="ابحث عن دواء أو منتج ..." aria-label="بحث"></label>
+<a class="cart" href="#" aria-label="السلة">🛒<i id="count">2</i></a>
+</div></header>
+
+<div class="wrap">
+<section class="banner">
+<div class="t"><h1>عناية أكتر .. لحياة أفضل</h1><a class="btn" href="#list">تسوق الآن ‹</a></div>
+<div class="b"><svg width="64" height="64" viewBox="0 0 52 52" aria-hidden="true"><path d="M8 18h10V8h12v10h10v12H30v10H18V30H8z" fill="#fff"/><path d="M26 34c2-14 14-20 24-20-1 12-8 22-24 20z" fill="#5aa832"/></svg><span>صيدليات<br>العزبي</span></div>
+</section>
+
+<div class="crumb"><a href="index.html">الرئيسية</a>›<span>الأقسام</span></div>
+
+<div class="layout" id="list">
+<aside class="filters">
+<h2>⏷ تصفية النتائج</h2>
+<div class="in">
+<h3>الفئة</h3>
+<label><input type="checkbox" name="cat" value="meds" checked> أدوية</label>
+<label><input type="checkbox" name="cat" value="supp"> مكملات غذائية</label>
+<label><input type="checkbox" name="cat" value="care"> العناية الشخصية</label>
+<label><input type="checkbox" name="cat" value="baby"> الأم والطفل</label>
+<hr>
+<h3>السعر</h3>
+<label><input type="checkbox" name="pr" value="a"> أقل من 50 جنيه</label>
+<label><input type="checkbox" name="pr" value="b"> من 50 إلى 100 جنيه</label>
+<label><input type="checkbox" name="pr" value="c"> أكثر من 100 جنيه</label>
+<button class="btn" id="apply">تطبيق الفلاتر</button>
+</div>
+</aside>
+
+<main>
+<div class="bar">
+<span class="cnt">عدد المنتجات: <span id="n">24</span> منتج</span>
+<button class="vb on" id="vg" aria-label="شبكة">▦</button>
+<button class="vb" id="vl" aria-label="قائمة">☰</button>
+<select id="sort" aria-label="ترتيب"><option value="">ترتيب حسب</option><option value="lo">السعر: الأقل أولاً</option><option value="hi">السعر: الأعلى أولاً</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<div class="pager" id="pager"><button aria-label="السابق">›</button><button>1</button><button class="on">2</button><button>3</button><button aria-label="التالي">‹</button></div>
+</main>
+</div>
+</div>
+
+<a class="help" href="#"><b>محتاج مساعدة؟</b><span>🎧</span></a>
+<div class="wave"><em>🚚</em><span><b>توصيل سريع</b>لكل أنحاء مصر</span></div>
+
+<script>
+(function(){
+var P=[
+{n:"سنتروم ملتي فيتامين",p:310,c:"supp",k:'<div class="pack pk3">Centrum</div>'},
+{n:"سيتافيل غسول للبشرة",p:250,c:"care",k:'<div class="bottle">🧴</div>'},
+{n:"فولتارين جل 50 جم",p:120,c:"meds",k:'<div class="pack pk2">Voltaren</div>'},
+{n:"بنادول أقراص",p:45,c:"meds",k:'<div class="pack pk1">Panadol</div>'}];
+var g=document.getElementById('grid'),cnt=document.getElementById('count'),cur=P.slice(),total=24;
+function render(){
+ g.innerHTML='';
+ if(!cur.length){g.innerHTML='<div class="empty">مفيش منتجات مطابقة. جرّب تغيّر الفلاتر.</div>';}
+ cur.forEach(function(x){
+  var d=document.createElement('article');d.className='p';
+  d.innerHTML='<button class="heart" aria-label="أضف للمفضلة">♡</button><div class="img">'+x.k+'</div><h4>'+x.n+'</h4><div class="price">'+x.p.toFixed(2)+' جنيه</div><button class="add">🛒 أضف إلى السلة</button>';
+  d.querySelector('.heart').onclick=function(e){var h=e.currentTarget;h.classList.toggle('on');h.textContent=h.classList.contains('on')?'♥':'♡'};
+  d.querySelector('.add').onclick=function(e){var b=e.currentTarget;cnt.textContent=+cnt.textContent+1;b.classList.add('done');b.textContent='✓ تمت الإضافة';setTimeout(function(){b.classList.remove('done');b.textContent='🛒 أضف إلى السلة'},1200)};
+  g.appendChild(d);
+ });
+ document.getElementById('n').textContent=(cur.length===P.length)?total:cur.length;
+}
+function vals(nm){return [].map.call(document.querySelectorAll('input[name='+nm+']:checked'),function(i){return i.value})}
+function band(p){return p<50?'a':p<=100?'b':'c'}
+document.getElementById('apply').onclick=function(){
+ var c=vals('cat'),r=vals('pr');
+ cur=P.filter(function(x){return(!c.length||c.indexOf(x.c)>-1)&&(!r.length||r.indexOf(band(x.p))>-1)});
+ sort();render();
+};
+function sort(){var s=document.getElementById('sort').value;if(s)cur.sort(function(a,b){return s==='lo'?a.p-b.p:b.p-a.p})}
+document.getElementById('sort').onchange=function(){sort();render()};
+var vg=document.getElementById('vg'),vl=document.getElementById('vl');
+vg.onclick=function(){g.classList.remove('list');vg.classList.add('on');vl.classList.remove('on')};
+vl.onclick=function(){g.classList.add('list');vl.classList.add('on');vg.classList.remove('on')};
+[].forEach.call(document.querySelectorAll('#pager button'),function(b){b.onclick=function(){if(/^\d$/.test(b.textContent)){[].forEach.call(document.querySelectorAll('#pager button'),function(x){x.classList.remove('on')});b.classList.add('on')}}});
+render();
+})();
+</script>
+</body>
+</html>

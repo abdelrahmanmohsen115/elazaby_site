@@ -1,0 +1,369 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تواصل معنا - صيدليات العزبي</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Cairo, Tahoma, Arial, sans-serif;
+            background: #f4f8ff;
+            color: #12345a;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Top Bar */
+
+        .top {
+            background: #0b2a6b;
+            color: white;
+            padding: 10px 4%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        /* Navigation */
+
+        header {
+            background: white;
+            box-shadow: 0 2px 8px #0001;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .navbar {
+            max-width: 1280px;
+            margin: auto;
+            min-height: 85px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e5bd8;
+        }
+
+        .logo-icon {
+            font-size: 42px;
+        }
+
+        .logo b {
+            display: block;
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .logo small {
+            color: #1e5bd8;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            font-weight: 700;
+        }
+
+        nav a {
+            padding: 8px 2px;
+            border-bottom: 3px solid transparent;
+            transition: .2s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #1e5bd8;
+            border-color: #1e5bd8;
+        }
+
+        /* Page Header */
+
+        .header {
+            background: linear-gradient(120deg, #0b2a6b, #1e5bd8);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 900;
+        }
+
+        .header p {
+            margin-top: 8px;
+            font-size: 18px;
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 50px auto;
+        }
+
+        .contact-box {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            color: #064b9b;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .contact-box > p {
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        /* Contact Items */
+
+        .contact-item {
+            border: 1px solid #ddd;
+            padding: 25px;
+            margin: 18px 0;
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px #0001;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 7px;
+            margin-top: 15px;
+            transition: .3s;
+        }
+
+        .phone {
+            background: #064b9b;
+        }
+
+        .whatsapp {
+            background: #25D366;
+        }
+
+        .facebook {
+            background: #1877F2;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.85;
+        }
+
+        /* Footer */
+
+        .footer {
+            background: #0b2a6b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .logo b {
+                font-size: 21px;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .contact-box {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            nav {
+                gap: 10px;
+                font-size: 14px;
+            }
+
+            .top {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+
+    <div class="top">
+        <div>📞 16090</div>
+        <div>📍 جميع أنحاء مصر</div>
+    </div>
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <div class="navbar">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✚</span>
+
+                <span>
+                    <b>صيدليات العزبي</b>
+                    <small>صحتك .. تهمنا</small>
+                </span>
+            </a>
+
+            <nav>
+                <a href="index.html">الرئيسية</a>
+
+                <a href="categories.html">الأقسام</a>
+
+                <a href="offers.html">العروض</a>
+
+                <a href="write.html">من نحن</a>
+
+                <a href="drive.html" class="active">تواصل معنا</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Page Header -->
+
+    <section class="header">
+        <h1>تواصل معنا</h1>
+        <p>صيدليات العزبي - نحن دائماً بجانبك</p>
+    </section>
+
+    <!-- Contact Section -->
+
+    <div class="container">
+
+        <div class="contact-box">
+
+            <h2>يسعدنا تواصلك معنا</h2>
+
+            <p>
+                يسعدنا استقبال استفساراتكم ومساعدتكم
+                من خلال وسائل التواصل التالية.
+            </p>
+
+            <!-- Phone -->
+
+            <div class="contact-item">
+
+                <h3>📞 اتصل بنا</h3>
+
+                <p>الخط الساخن: 16090</p>
+
+                <a href="tel:16090" class="phone">
+                    اتصل الآن
+                </a>
+
+            </div>
+
+            <!-- WhatsApp -->
+
+            <div class="contact-item">
+
+                <h3>💬 WhatsApp</h3>
+
+                <p>تواصل معنا عبر واتساب</p>
+
+                <a href="https://wa.me/20XXXXXXXXXX"
+                   class="whatsapp"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    تواصل عبر WhatsApp
+
+                </a>
+
+            </div>
+
+            <!-- Facebook -->
+
+            <div class="contact-item">
+
+                <h3>📘 Facebook</h3>
+
+                <p>تابعنا على صفحتنا على فيسبوك</p>
+
+                <a href="https://www.facebook.com/EL.Ezaby.Pharmacies"
+                   class="facebook"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    تابعنا على Facebook
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+        <p>جميع الحقوق محفوظة © صيدليات العزبي</p>
+    </footer>
+
+</body>
+</html>
